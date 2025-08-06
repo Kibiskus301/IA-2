@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎵 Deezer Music App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #1DB954;
+    }
+
+    #search-box {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    #results {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .track {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+    }
+
+    .track img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .track h3, .track p {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .track audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎵 Deezer Music App</h1>
+  <input type="text" id="search-box" placeholder="Rechercher une chanson ou un artiste..." />
+  <div id="results"></div>
+
+  <script>
+    const searchBox = document.getElementById("search-box");
+    const resultsDiv = document.getElementById("results");
+
+    searchBox.addEventListener("keyup", function (event) {
+      if (event.key === "Enter") {
+        searchDeezer(searchBox.value);
+      }
+    });
+
+    function searchDeezer(query) {
+      const url = `https://deezerdevs-deezer.p.rapidapi.com/search?q=${encodeURIComponent(query)}`;
+
+      fetch(url, {
+        method: 'GET',
+        headers: {
+          'X-RapidAPI-Key': 'YOUR_RAPIDAPI_KEY_HERE',
+          'X-RapidAPI-Host': 'deezerdevs-deezer.p.rapidapi.com'
+        }
+      })
+      .then(res => res.json())
+      .then(data => displayResults(data.data))
+      .catch(err => {
+        console.error("Erreur API :", err);
+        resultsDiv.innerHTML = `<p>Une erreur est survenue. Vérifiez votre clé API.</p>`;
+      });
+    }
+
+    function displayResults(tracks) {
+      resultsDiv.innerHTML = '';
+      if (!tracks.length) {
+        resultsDiv.innerHTML = '<p>Aucun résultat trouvé.</p>';
+        return;
+      }
+
+      tracks.forEach(track => {
+        const trackCard = `
+          <div class="track">
+            <img src="${track.album.cover_medium}" alt="Album" />
+            <h3>${track.title}</h3>
+            <p>${track.artist.name}</p>
+            <audio controls src="${track.preview}"></audio>
+          </div>
+        `;
+        resultsDiv.innerHTML += trackCard;
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+
+# 🎧 Deezer Music App
+
+Une application web simple et réactive pour rechercher des chansons et écouter des extraits audio de 30 secondes via l'API Deezer.
+
+## 🚀 Fonctionnalités
+
+- 🔍 Recherche de titres ou d'artistes
+- 🎧 Lecture d'extraits audio (30 sec)
+- 📀 Affichage de la pochette d’album, du titre et de l'artiste
+- 🖥️ Interface responsive, moderne et épurée
+
+## 🛠️ Technologies utilisées
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- API Deezer via [RapidAPI](https://rapidapi.com/deezerdevs/api/deezer-1/)
+
+## 🔐 Clé API
+
+1. Créez un compte sur [RapidAPI](https://rapidapi.com)
+2. Accédez à [Deezer API](https://rapidapi.com/deezerdevs/api/deezer-1/)
+3. Abonnez-vous (plan gratuit)
+4. Remplacez `"YOUR_RAPIDAPI_KEY_HERE"` dans `index.html`
+
+## 📦 Installation
+
+1. Clonez ou téléchargez ce dépôt
+2. Ajoutez votre clé RapidAPI dans le fichier HTML
+3. Ouvrez `index.html` dans votre navigateur
+
+## ✅ Améliorations possibles
+
+- Système de favoris avec `localStorage`
+- Affichage des albums d’un artiste
+- Conversion en application React/Vue
+- Mode sombre/clair dynamique
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Libre à vous de le réutiliser ou modifier.
+
+---
